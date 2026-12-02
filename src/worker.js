@@ -19,7 +19,7 @@ function socketUrl() {
 	else if (!/^wss?:\/\//i.test(host)) throw new Error("HOST must use http(s):// or ws(s)://.");
 
 	const url = new URL(host);
-	url.pathname = `/${encodeURIComponent(workerData.connection.organization_id || "")}`;
+	url.pathname = `/${encodeURIComponent(workerData.connection.organizationId || "")}`;
 	url.search = "";
 	const options = {
 		socketId,
@@ -30,7 +30,7 @@ function socketUrl() {
 			platform: process.platform,
 			arch: process.arch
 		},
-		user_id: workerData.connection.user_id || "",
+		userId: workerData.connection.userId || "",
 		token: workerData.connection.token || ""
 	};
 	return { url, protocol: encodeURIComponent(JSON.stringify(options)) };
@@ -139,10 +139,10 @@ parentPort.on("message", ({ stop, taskId, iteration, envelope }) => {
 		socketId,
 		uuid,
 		timeStamp: new Date().toISOString(),
-		organization_id: request.organization_id || workerData.connection.organization_id
+		organizationId: request.organizationId || workerData.connection.organizationId
 	});
 	if (workerData.connection.apikey) request.apikey = workerData.connection.apikey;
-	if (workerData.connection.user_id && !request.user_id) request.user_id = workerData.connection.user_id;
+	if (workerData.connection.userId && !request.userId) request.userId = workerData.connection.userId;
 	const item = { taskId, started: performance.now() };
 	item.timer = setTimeout(() => finishPending(uuid, { error: `Request timed out after ${timeoutMs}ms.` }), timeoutMs);
 	pending.set(uuid, item);

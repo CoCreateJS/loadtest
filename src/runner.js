@@ -140,12 +140,12 @@ async function loadConfiguration() {
 	const connection = {
 		...stored,
 		host: process.env.HOST || stored.host,
-		organization_id: process.env.ORGANIZATION_ID || process.env.ORG_ID || stored.organization_id,
+		organizationId: process.env.ORGANIZATION_ID || process.env.ORG_ID || stored.organizationId,
 		apikey: process.env.API_KEY || process.env.APIKEY || stored.apikey || stored.key,
 		token: process.env.TOKEN || stored.token,
-		user_id: process.env.USER_ID || stored.user_id
+		userId: process.env.USER_ID || stored.userId
 	};
-	if (!connection.host || !connection.organization_id) {
+	if (!connection.host || !connection.organizationId) {
 		throw new Error(`Set HOST and ORGANIZATION_ID or run npm run setup to create ${configPath}.`);
 	}
 	return connection;
@@ -334,7 +334,7 @@ async function runEnvelope() {
 		mode,
 		host: connection.host,
 		method: envelope.method,
-		organization_id: connection.organization_id,
+		organizationId: connection.organizationId,
 		durationSeconds,
 		phases: phaseResults,
 		socketClients: clients,

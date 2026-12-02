@@ -22,10 +22,10 @@ try {
 	const config = {
 		...existing,
 		host: await ask("CoCreate host", existing.host),
-		organization_id: await ask("Organization ID", existing.organization_id),
+		organizationId: await ask("Organization ID", existing.organizationId),
 		apikey: await ask("API key (optional)", existing.apikey || existing.key, true)
 	};
-	if (!config.host || !config.organization_id) throw new Error("Host and organization ID are required.");
+	if (!config.host || !config.organizationId) throw new Error("Host and organization ID are required.");
 	await fs.mkdir(path.dirname(file), { recursive: true });
 	await fs.writeFile(file, `${JSON.stringify(config, null, 2)}\n`, { mode: 0o600 });
 	await fs.chmod(file, 0o600);
