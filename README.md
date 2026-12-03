@@ -51,7 +51,7 @@ Provide a representative CoCreate envelope in `ENVELOPE_JSON` or `ENVELOPE_FILE`
 
 ```sh
 LOAD_MODE=envelope \
-ENVELOPE_JSON='{"method":"db.object.read","array":"load-test","filter":{"query":{"status":"active"}}}' \
+ENVELOPE_JSON='{"execute":"db.object.read","array":"load-test","filter":{"query":{"status":"active"}}}' \
 SOCKET_CLIENTS=4 RATE=20 DURATION_SECONDS=60 \
 SERVER_SIZE=small SERVER_WORKERS=2 TEST_ENVIRONMENT=staging \
 RESULT_FILE=results/read-small-2-workers.json \

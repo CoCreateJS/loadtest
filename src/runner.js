@@ -239,8 +239,8 @@ async function runHttp() {
 
 async function runEnvelope() {
 	const envelope = await resolveEnvelope();
-	if (!envelope?.method) throw new Error("The envelope requires a method.");
-	if (!envelope.method.endsWith(".read") && process.env.ALLOW_ENVELOPE_WRITES !== "YES") {
+	if (!envelope?.execute) throw new Error("The envelope requires execute.");
+	if (!envelope.execute.endsWith(".read") && process.env.ALLOW_ENVELOPE_WRITES !== "YES") {
 		throw new Error("This envelope may change data; set ALLOW_ENVELOPE_WRITES=YES after selecting disposable test data.");
 	}
 	const connection = await loadConfiguration();
@@ -333,7 +333,7 @@ async function runEnvelope() {
 	return {
 		mode,
 		host: connection.host,
-		method: envelope.method,
+		execute: envelope.execute,
 		organizationId: connection.organizationId,
 		durationSeconds,
 		phases: phaseResults,
