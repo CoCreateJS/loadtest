@@ -47,7 +47,7 @@ npm run load
 
 ## CoCreate envelope and socket workload
 
-Provide a representative CoCreate envelope in `ENVELOPE_JSON` or `ENVELOPE_FILE`. Read operations are allowed by default; other methods require `ALLOW_ENVELOPE_WRITES=YES` because they may modify stored data.
+Provide a representative CoCreate envelope in `ENVELOPE_JSON` or `ENVELOPE_FILE`. Read operations are allowed by default; other execute operations require `ALLOW_ENVELOPE_WRITES=YES` because they may modify stored data.
 
 ```sh
 LOAD_MODE=envelope \
