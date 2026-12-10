@@ -1,3 +1,10 @@
+## [3.0.1](https://github.com/CoCreateJS/loadtest/compare/v3.0.0...v3.0.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* update dependencies and release automation ([686848f](https://github.com/CoCreateJS/loadtest/commit/686848f826c45db165db65d33be8ff3eed4b0dd6))
+
 # [3.0.0](https://github.com/CoCreateJS/loadtest/compare/v2.0.0...v3.0.0) (2026-12-04)
 
 
