@@ -16,7 +16,7 @@ Setup writes `cocreate-loadtest.config.json` with mode `0600`; that file is igno
 
 ## Configure the target
 
-Run `npm run setup` on the load-generator node and provide the CoCreate host, organization ID, and optional API key. The config uses the same `host`, `organizationId`, and `apikey` fields as CoCreate clients. `HOST`, `ORGANIZATION_ID`, and `API_KEY` can override local config for a run. Keep credentials on the load-generator node and out of result artifacts.
+Run `npm run setup` on the load-generator node and provide the CoCreate host, organization ID, and optional API key. The config uses the same `host`, `organizationId`, and `apiKey` fields as CoCreate clients. The `apiKey` process environment property can override local config for a run. Keep credentials on the load-generator node and out of result artifacts.
 
 The host should be the externally reachable service hostname, for example `https://api.example.com`. The runner uses `wss` for remote hosts and puts the organization ID in the socket path.
 

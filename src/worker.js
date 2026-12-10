@@ -141,7 +141,7 @@ parentPort.on("message", ({ stop, taskId, iteration, envelope }) => {
 		timeStamp: new Date().toISOString(),
 		organizationId: request.organizationId || workerData.connection.organizationId
 	});
-	if (workerData.connection.apikey) request.apikey = workerData.connection.apikey;
+	if (workerData.connection.apiKey) request.apiKey = workerData.connection.apiKey;
 	if (workerData.connection.userId && !request.userId) request.userId = workerData.connection.userId;
 	const item = { taskId, started: performance.now() };
 	item.timer = setTimeout(() => finishPending(uuid, { error: `Request timed out after ${timeoutMs}ms.` }), timeoutMs);

@@ -141,7 +141,7 @@ async function loadConfiguration() {
 		...stored,
 		host: process.env.HOST || stored.host,
 		organizationId: process.env.ORGANIZATION_ID || process.env.ORG_ID || stored.organizationId,
-		apikey: process.env.API_KEY || process.env.APIKEY || stored.apikey || stored.key,
+		apiKey: process.env.apiKey || stored.apiKey,
 		token: process.env.TOKEN || stored.token,
 		userId: process.env.USER_ID || stored.userId
 	};
